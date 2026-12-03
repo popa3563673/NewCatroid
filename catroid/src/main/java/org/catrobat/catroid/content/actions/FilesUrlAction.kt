@@ -91,7 +91,7 @@ class FilesUrlAction() : TemporalAction() {
         inputName?.let { inname ->
             var name = inname.interpretString(scope)
             val lastDotIndex = name.lastIndexOf('.')
-            if(lastDotIndex <= 0 && lastDotIndex >= name.length - 1) {
+            if(lastDotIndex <= 0 || lastDotIndex >= name.length - 1) {
                 name += ".jpg"
             }
             return name
@@ -115,7 +115,7 @@ class FilesUrlAction() : TemporalAction() {
 
                 if (connection.responseCode != HttpURLConnection.HTTP_OK) {
                     Log.e("DownloadFile", "Ошибка: ${connection.responseCode}")
-                    showToast("Ошибка: ${connection.responseCode}")
+                    showToast(CatroidApplication.getAppContext().getString(R.string.fu_download_error_code, connection.responseCode))
                     return@launch
                 }
 
